@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+caffeinate -di "$@"
+status=$?
+
+if (( status == 0 )); then
+    say "Success"
+else
+    say "Failed"
+fi
+
+exit "$status"

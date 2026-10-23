@@ -55,6 +55,10 @@ if !isdirectory(undodir)
 endif
 set undodir=$WORKHOME/.vim/undo//
 set undofile " Create FILE.un~ files for persistent undo
+" from https://infosec.exchange/@david_chisnall/117172481079439378
+set undolevels=1000
+set undoreload=10000
+set autoread
 
 " Keep swp files out of working directories
 let swapdir = expand('$WORKHOME/.vim/swap')
@@ -126,13 +130,16 @@ autocmd BufRead,BufNewFile Jenkinsfile* setfiletype groovy
 autocmd BufRead,BufNewFile *.rs setfiletype rust
 
 " defaults
-autocmd BufRead,BufNewFile * setlocal tabstop=4 shiftwidth=4 softtabstop=4
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
 
 " type-specific settings
 autocmd FileType text setlocal wrap spell spellcapcheck=
 autocmd FileType javascript setlocal expandtab tabstop=2 shiftwidth=2 softtabstop=2
 autocmd FileType perl setlocal expandtab tabstop=4 shiftwidth=4 softtabstop=4
 autocmd FileType python setlocal tabstop=4 shiftwidth=4 softtabstop=4
+autocmd FileType yaml setlocal expandtab tabstop=2 shiftwidth=2 softtabstop=2
 autocmd FileType groovy setlocal noexpandtab
 autocmd FileType mkd setlocal expandtab spell
 autocmd FileType markdown setlocal expandtab spell
@@ -188,7 +195,6 @@ nnoremap <Leader>bg :let &background = ( &background == "dark"? "light" : "dark"
 nnoremap <Leader>l :execute '!light' \| :set bg=light \| set colorcolumn= \| highlight clear SignColumn \| set wrap \| AirlineTheme papercolor<CR>
 " and back to dark mode
 nnoremap <Leader>d :execute '!dark' \| :set bg=dark \| set colorcolumn= \| highlight clear SignColumn \| set nowrap \| AirlineTheme dark<CR>
-
 
 " shortcuts to comment/uncomment lines
 " (also try `gcl`, from a plugin)
