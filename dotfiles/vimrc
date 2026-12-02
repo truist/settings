@@ -230,6 +230,17 @@ highlight clear SignColumn
 set updatetime=250
 let g:gitgutter_max_signs = 1000
 
+" highlight! link GitGutterAdd LineNr
+" highlight! link GitGutterChange LineNr
+" highlight! link GitGutterDelete LineNr
+" highlight! link GitGutterChangeDelete LineNr
+
+highlight GitGutterAdd          ctermfg=Green
+highlight GitGutterChange       ctermfg=Yellow
+highlight GitGutterDelete       ctermfg=Red
+highlight GitGutterChangeDelete ctermfg=Magenta
+
+
 " airline
 set noshowmode
 let g:airline_powerline_fonts = 1

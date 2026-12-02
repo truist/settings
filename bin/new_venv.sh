@@ -21,8 +21,5 @@ pyenv virtualenv "$venv_name"
 echo "$venv_name" >.python-version
 
 touch .gitignore
-sed -i '' '1i\
-.python-version\
-\
-' .gitignore
+printf '\n\n.python-version' >> .gitignore
 

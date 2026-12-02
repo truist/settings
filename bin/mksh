@@ -13,6 +13,7 @@ elif [ -e "$1" ]; then
 	exit 1
 fi
 
+# shellcheck disable=SC2016
 echo '#!/usr/bin/env bash
 set -e
 set -u
@@ -23,11 +24,13 @@ _failed() {
 }
 
 # Trap the ERR
-trap '_failed $LINENO' ERR
+trap '\''_failed $LINENO'\'' ERR
 
 
 ' > "$1"
 
 chmod +x "$1"
 
-"$EDITOR" "$1"
+if [[ "${NON_INTERACTIVE:-0}" != "1" && -t 0 ]]; then
+	"$EDITOR" "$1"
+fi
